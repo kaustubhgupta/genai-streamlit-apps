@@ -1,6 +1,107 @@
-# Gen AI Apps
+# GenAI Bootcamp Applications
 
-This project is part of the **GenAI Bootcamp**. It provides Streamlit applications for querying and exploring PostgreSQL data, evaluate RAG pipeline or review courses reviews against set of criterias using natural language.
+A Streamlit workspace for exploring PostgreSQL data and working with RAG pipelines, bootcamp materials, and course-review evaluations using natural language.
+
+The application is started from `main.py`. Streamlit discovers the pages in `pages/` and provides a single sidebar for switching between the available tools.
+
+## Features
+
+- **Database access:** query schemas with validated natural-language SQL, chat with PostgreSQL data, and use a tool-enabled database assistant.
+- **Bootcamp RAG:** ingest PDF and text materials, search fixed or recursively chunked content, rerank results, and answer questions grounded in the bootcamp materials.
+- **Evaluation:** generate golden datasets and evaluate retrieval with contextual recall and precision.
+- **Course reviews:** scrape NamasteSQL course reviews, score them against satisfaction criteria, and browse PostgreSQL-backed evaluation history.
+- **History:** persist chat and evaluation history in PostgreSQL schemas and tables.
+
+## Prerequisites
+
+- Python 3.12
+- PostgreSQL
+- API access for the providers used by the configured models
+- A compatible browser installation if using Playwright-based course-review scraping
+
+## Installation
+
+1. Create and activate a virtual environment:
+
+   ```powershell
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+
+2. Install the Python dependencies:
+
+   ```powershell
+   py -m pip install --upgrade pip
+   py -m pip install -r requirements.txt
+   ```
+
+3. Configure PostgreSQL in `database.ini`:
+
+   ```ini
+   [postgresql]
+   host=localhost
+   database=postgres
+   user=postgres
+   password=<your-password>
+   ```
+
+   The applications use this configuration for schema discovery, SQL execution, vector metadata, chat history, evaluation history, and automatically created PostgreSQL history schemas/tables.
+
+4. Create a `.env` file in the project root. A minimal configuration is:
+
+   ```dotenv
+   OPENAI_API_KEY=<your-openai-api-key>
+   HF_TOKEN=<your-hugging-face-token>
+   GOOGLE_API_KEY=<your-google-api-key>
+   TYPESAFE_API_KEY=<your-typesafe-api-key>
+
+   EXCLUDED_SCHEMAS=information_schema,pg_catalog,admins,bootcamp_assistant,data_chat_assistant,data_quering_assistant,database_assistant,rag_evaluator,course_reviews_evaluation,reviews
+   MATERIALS_FOLDER=bootcamp_material
+
+   OPENAI_MODEL=<your-openai-chat-model>
+   OPENAI_EVAL_MODEL=<your-openai-evaluation-model>
+   GEMINI_MODEL_NAME=<your-gemini-model>
+   HF_MODEL=BAAI/bge-reranker-v2-m3
+   OPENAI_EMBEDDING_MODEL=text-embedding-3-large
+   OPENAI_EMBEDDING_DIM=500
+
+   CHUNKING_SIZE=1000
+   CHUNK_OVERLAP_SIZE=150
+   CHUNK_SIZE_FILTER_THRESHOLD=500
+   VECTOR_SEARCH_CHUNK_THRESHOLD=13
+   KEYWORD_SEARCH_CHUNK_THRESHOLD=10
+   RERANK_TOP_K=3
+   NOUL_SCORE_THRESHOLD=0.7
+   ```
+
+   Keep `.env` out of source control. Do not reuse real credentials in examples or commit credential-bearing files.
+
+## Run the Application
+
+```powershell
+streamlit run main.py
+```
+
+Open the URL printed by Streamlit, then use the sidebar to select an application.
+
+## RAG Data
+
+- Put source PDF and text files in `bootcamp_material/`.
+- Ingested documents and embeddings are stored in the local ChromaDB directory `chroma/`.
+- Golden datasets are written to `golden_dataset/`.
+- The `langchain_way/` directory contains separate LangChain examples and uses `chroma_langchain_db/`.
+
+Run the optional MCP server on port 8081 with:
+
+```powershell
+py mcp/server.py
+```
+
+The MCP client can then be started with:
+
+```powershell
+py mcp/client.py
+```
 
 ## Available Applications
 
@@ -119,23 +220,18 @@ Reusable application logic is grouped by responsibility under `utility/`:
 - `ingestion/` — document ingestion and shared course-review listing/metadata queries.
 - `evaluation/` and `tools/` — evaluation workflows and tool integrations.
 
-## Env Variables Needed
-- OPENAI_API_KEY=
-- HF_TOKEN=
-- GOOGLE_API_KEY=
-- TYPESAFE_API_KEY=
-- EXCLUDED_SCHEMAS=information_schema,pg_catalog,admins,bootcamp_assistant,data_chat_assistant,data_quering_assistant,database_assistant,rag_evaluator,course_reviews_evaluation,reviews
-- MATERIALS_FOLDER=bootcamp_material
-- OPENAI_MODEL=gpt-5.6-sol
-- OPENAI_EVAL_MODEL=gpt-6-luna
-- GEMINI_MODEL_NAME=gemini-3.5-flash-lite
-- HF_MODEL=BAAI/bge-reranker-v2-m3
-- OPENAI_EMBEDDING_MODEL=text-embedding-3-large
-- OPENAI_EMBEDDING_DIM=500
-- CHUNKING_SIZE=1000
-- CHUNK_OVERLAP_SIZE=150
-- VECTOR_SEARCH_CHUNK_THRESHOLD=13
-- CHUNK_SIZE_FILTER_THRESHOLD=500
-- KEYWORD_SEARCH_CHUNK_THRESHOLD=10
-- RERANK_TOP_K=3
-- NOUL_SCORE_THRESHOLD=0.7
+## Project Layout
+
+```text
+main.py                 Streamlit entry point and application navigation
+pages/                  Seven Streamlit application pages
+utility/                Chunking, embeddings, retrieval, database, UI, ingestion, and evaluation helpers
+mcp/                    FastMCP HTTP server and example MCP client
+langchain_way/          Standalone LangChain ingestion, retrieval, and tool examples
+bootcamp_material/      Source documents used for bootcamp RAG
+golden_dataset/         Generated JSON golden datasets
+chroma/                 Persistent ChromaDB collections for the main application
+chroma_langchain_db/    Persistent ChromaDB data for the LangChain examples
+database.ini            PostgreSQL connection settings
+requirements.txt        Python dependencies
+```
