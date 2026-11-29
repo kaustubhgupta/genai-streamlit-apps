@@ -21,3 +21,7 @@ fastmcp
 psycopg2-binary
 langchain
 anyio[trio]
+langchain_google_genai
+langchain_openai
+langchain_pymupdf4llm
+langchain_chroma
