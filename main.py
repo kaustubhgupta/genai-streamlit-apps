@@ -73,7 +73,10 @@ def langchain_page():
     st.write(
         "This section contains applications built with LangChain.\n\n"
         "**LangChain Tool Assistant** — Combine LangChain tool calling with "
-        "PostgreSQL access and bootcamp-material retrieval."
+        "PostgreSQL access and bootcamp-material retrieval.\n\n"
+        "**Quiz Generator** — Generate a multiple-choice quiz on a topic, "
+        "attempt it in the app, see your score with answer feedback, and "
+        "download a PDF scorecard."
     )
 
 
@@ -105,10 +108,12 @@ INGESTION_PAGE_ORDER = [
 
 LANGCHAIN_PAGE_NAMES = {
     "langchain_format_tool_assistant.py": "LangChain Tool Assistant",
+    "quiz_generation.py": "Quiz Generator",
 }
 
 LANGCHAIN_PAGE_ORDER = [
     "langchain_format_tool_assistant.py",
+    "quiz_generation.py",
 ]
 
 pages_dir = Path(__file__).parent / "pages"

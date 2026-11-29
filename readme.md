@@ -229,6 +229,10 @@ Evaluate ingested course reviews across satisfaction criteria, compare overall a
 
 Combine LangChain tool calling with PostgreSQL access and bootcamp-material retrieval. The assistant can use database schema inspection, database queries, and RAG retrieval tools based on the user's request.
 
+#### Quiz Generator
+
+Enter a topic to generate a five-question multiple-choice quiz. Answer all questions and submit to see your score and the correct answers. A perfect score is highlighted in green; any lower score is shown in red. Use **Clear responses** before or after submission to reset answers and score while keeping the quiz. Download the completed answers, all answer options, and score as a PDF scorecard.
+
 All applications are available from the main interface and can be switched between using the sidebar.
 
 ## Utility package
