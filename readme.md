@@ -84,6 +84,17 @@ streamlit run main.py
 
 Open the URL printed by Streamlit, then use the sidebar to select an application.
 
+## Navigation
+
+The sidebar is organized into a master landing page and three application sections:
+
+- **GenAI Bootcamp Apps** — default master page that summarizes all available sections.
+- **Database & Assistants** — Database Querying, Data Chat, Database Assistant, and Bootcamp Assistant.
+- **Ingestion, Evaluation & Reviews** — Ingestion Manager, RAG Evaluator, and Course Reviews Deep Dive.
+- **LangChain** — LangChain Tool Assistant.
+
+Each of the three application sections has its own landing page describing the apps in that section.
+
 ## RAG Data
 
 - Put source PDF and text files in `bootcamp_material/`.
@@ -105,7 +116,9 @@ py mcp/client.py
 
 ## Available Applications
 
-### 0. Ingestion Manager
+### Ingestion, Evaluation & Reviews
+
+#### 0. Ingestion Manager
 
 Ingest PDF and text documents using fixed or recursive chunking, de-ingest documents, generate golden datasets, and scrape NamasteSQL course reviews. The Course reviews tab lists ingested courses and review counts. Re-ingesting an existing course replaces its stored reviews and requires confirmation.
 
@@ -128,7 +141,9 @@ Ingest PDF and text documents using fixed or recursive chunking, de-ingest docum
 
 </details>
 
-### 1. Database Querying
+### Database & Assistants
+
+#### 1. Database Querying
 
 Select a schema and tables, ask a question in plain English, generate a validated read-only SQL query, and view the results.
 
@@ -139,7 +154,7 @@ Select a schema and tables, ask a question in plain English, generate a validate
 
 </details>
 
-### 2. Data Chat
+#### 2. Data Chat
 
 Select data sources and chat with your data. The application generates and executes read-only SQL when needed, while supporting follow-up questions and chat history.
 
@@ -150,7 +165,7 @@ Select data sources and chat with your data. The application generates and execu
 
 </details>
 
-### 3. Database Assistant
+#### 3. Database Assistant
 
 Ask database questions conversationally. The assistant can call database tools to inspect schemas and retrieve results, with support for follow-up conversations and saved chats.
 
@@ -161,7 +176,7 @@ Ask database questions conversationally. The assistant can call database tools t
 
 </details>
 
-### 4. Bootcamp Assistant
+#### 4. Bootcamp Assistant
 
 Ask questions about the GenAI Bootcamp and receive answers based on the bootcamp content. The assistant can provide follow-up answers and save chat history.
 
@@ -172,7 +187,9 @@ Ask questions about the GenAI Bootcamp and receive answers based on the bootcamp
 
 </details>
 
-### 5. RAG Evaluator
+### Ingestion, Evaluation & Reviews — continued
+
+#### 5. RAG Evaluator
 
 Evaluate retrieved context against golden datasets using contextual recall and precision. Configure the dataset, retrieval settings, evaluation thresholds, and judge model in the UI. Answer generation is not run.
 
@@ -189,7 +206,7 @@ Evaluate retrieved context against golden datasets using contextual recall and p
 
 </details>
 
-### 6. Course Reviews Deep Dive
+#### 6. Course Reviews Deep Dive
 
 Evaluate ingested course reviews across satisfaction criteria, compare overall and criterion-level 0–5 scores, inspect matching reviews, and browse saved PostgreSQL evaluation history.
 
@@ -205,6 +222,12 @@ Evaluate ingested course reviews across satisfaction criteria, compare overall a
 </table>
 
 </details>
+
+### LangChain
+
+#### LangChain Tool Assistant
+
+Combine LangChain tool calling with PostgreSQL access and bootcamp-material retrieval. The assistant can use database schema inspection, database queries, and RAG retrieval tools based on the user's request.
 
 All applications are available from the main interface and can be switched between using the sidebar.
 
@@ -223,7 +246,7 @@ Reusable application logic is grouped by responsibility under `utility/`:
 ## Project Layout
 
 ```text
-main.py                 Streamlit entry point and application navigation
+main.py                 Streamlit entry point and three-section application navigation
 pages/                  Seven Streamlit application pages
 utility/                Chunking, embeddings, retrieval, database, UI, ingestion, and evaluation helpers
 mcp/                    FastMCP HTTP server and example MCP client

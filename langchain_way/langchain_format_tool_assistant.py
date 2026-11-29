@@ -1,7 +1,7 @@
 import streamlit as st
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, ToolMessage
-from langchain_format_tools import (
+from langchain_way.langchain_format_tools import (
     langchain_direct_db_access,
     langchain_fetch_schema,
     langchain_query_bootcamp_materials,
@@ -36,10 +36,10 @@ if "messages" not in st.session_state:
     ]
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
-
-for message in st.session_state.chat_history:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+else:
+    for message in st.session_state.chat_history:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
 
 user_input = st.chat_input("Ask your question")
 
