@@ -86,14 +86,20 @@ Open the URL printed by Streamlit, then use the sidebar to select an application
 
 ## Navigation
 
-The sidebar is organized into a master landing page and three application sections:
+The sidebar is organized into a master landing page and four application sections:
 
 - **GenAI Bootcamp Apps** — default master page that summarizes all available sections.
 - **Database & Assistants** — Database Querying, Data Chat, Database Assistant, and Bootcamp Assistant.
 - **Ingestion, Evaluation & Reviews** — Ingestion Manager, RAG Evaluator, and Course Reviews Deep Dive.
 - **LangChain** — LangChain Tool Assistant.
+- **Agents** — Agents with Human-in-the-Loop.
 
-Each of the three application sections has its own landing page describing the apps in that section.
+The Agents page uses `conversations.db` to persist each agent session and its
+conversation history. Create or resume sessions from the sidebar. When a tool
+requires human approval, review its name and arguments, then approve or reject
+each request before the agent continues.
+
+Each application section has its own landing page describing the apps in that section.
 
 ## RAG Data
 

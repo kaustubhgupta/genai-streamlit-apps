@@ -26,3 +26,4 @@ langchain_openai
 langchain_pymupdf4llm
 langchain_chroma
 reportlab
+openai-agents

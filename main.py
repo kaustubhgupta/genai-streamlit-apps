@@ -10,34 +10,12 @@ st.set_page_config(
 def master_page():
     st.title("GenAI Bootcamp Apps")
     st.write(
-        "Choose a section from the sidebar to explore the applications built "
+        "Choose an application from the sidebar to explore the tools built "
         "during the GenAI Bootcamp."
     )
 
     st.subheader("Database & Assistants")
     st.write(
-        "Explore PostgreSQL data and use conversational assistants for database "
-        "questions, data analysis, and bootcamp content."
-    )
-
-    st.subheader("Ingestion, Evaluation & Reviews")
-    st.write(
-        "Ingest documents and course reviews, generate golden datasets, evaluate "
-        "retrieval quality, and review satisfaction scores."
-    )
-
-    st.subheader("LangChain")
-    st.write(
-        "Run standalone LangChain examples that combine database access and "
-        "bootcamp material retrieval with tool calling."
-    )
-
-
-def database_assistant_page():
-    st.title("Database & Assistants")
-    st.write(
-        "This section provides tools for querying and exploring PostgreSQL data "
-        "and getting help from conversational assistants.\n\n"
         "**Database Querying** — Select a schema and tables, ask for an answer "
         "in plain English, generate a validated read-only SQL query, and view "
         "the results.\n\n"
@@ -50,12 +28,8 @@ def database_assistant_page():
         "receive answers grounded in the ingested bootcamp content."
     )
 
-
-def ingestion_evaluation_page():
-    st.title("Ingestion, Evaluation & Reviews")
+    st.subheader("Ingestion, Evaluation & Reviews")
     st.write(
-        "This section manages the data and evaluation workflows used by the "
-        "bootcamp applications.\n\n"
         "**Ingestion Manager** — Ingest PDF and text documents using fixed or "
         "recursive chunking, de-ingest documents, generate golden datasets, and "
         "scrape or re-ingest NamasteSQL course reviews.\n\n"
@@ -67,16 +41,21 @@ def ingestion_evaluation_page():
         "and browse saved PostgreSQL evaluation history."
     )
 
-
-def langchain_page():
-    st.title("LangChain")
+    st.subheader("LangChain")
     st.write(
-        "This section contains applications built with LangChain.\n\n"
         "**LangChain Tool Assistant** — Combine LangChain tool calling with "
         "PostgreSQL access and bootcamp-material retrieval.\n\n"
         "**Quiz Generator** — Generate a multiple-choice quiz on a topic, "
         "attempt it in the app, see your score with answer feedback, and "
         "download a PDF scorecard."
+    )
+
+    st.subheader("Agents")
+    st.write(
+        "**Agents with Human-in-the-Loop** — Chat with the SQL and bootcamp "
+        "agents, review requested tool calls and arguments, then approve or "
+        "reject each call before the agent continues. Conversations are stored "
+        "in the local conversations database and can be resumed from the sidebar."
     )
 
 
@@ -116,12 +95,21 @@ LANGCHAIN_PAGE_ORDER = [
     "quiz_generation.py",
 ]
 
+AGENTS_PAGE_NAMES = {
+    "agents_with_hitl.py": "Agents with Human-in-the-Loop",
+}
+
+AGENTS_PAGE_ORDER = [
+    "agents_with_hitl.py",
+]
+
 pages_dir = Path(__file__).parent / "pages"
 langchain_dir = Path(__file__).parent / "langchain_way"
 
 database_pages = []
 ingestion_pages = []
 langchain_pages = []
+agents_pages = []
 
 for page_name in DATABASE_PAGE_ORDER:
     page_path = pages_dir / page_name
@@ -165,6 +153,20 @@ for page_name in LANGCHAIN_PAGE_ORDER:
             )
         )
 
+for page_name in AGENTS_PAGE_ORDER:
+    page_path = pages_dir / page_name
+
+    if page_path.exists():
+        agents_pages.append(
+            st.Page(
+                str(page_path),
+                title=AGENTS_PAGE_NAMES.get(
+                    page_name,
+                    page_path.stem.replace("_", " ").title(),
+                ),
+            )
+        )
+
 navigation = st.navigation(
     {
         "GenAI Bootcamp Apps": [
@@ -175,30 +177,10 @@ navigation = st.navigation(
                 default=True,
             ),
         ],
-        "Database & Assistants": [
-            st.Page(
-                database_assistant_page,
-                title="Database & Assistants",
-                icon="🗄️",
-            ),
-            *database_pages,
-        ],
-        "Ingestion, Evaluation & Reviews": [
-            st.Page(
-                ingestion_evaluation_page,
-                title="Ingestion, Evaluation & Reviews",
-                icon="📊",
-            ),
-            *ingestion_pages,
-        ],
-        "LangChain": [
-            st.Page(
-                langchain_page,
-                title="LangChain",
-                icon="🦜",
-            ),
-            *langchain_pages,
-        ],
+        "Database & Assistants": database_pages,
+        "Ingestion, Evaluation & Reviews": ingestion_pages,
+        "LangChain": langchain_pages,
+        "Agents": agents_pages,
     }
 )
 
