@@ -28,3 +28,5 @@ langchain_chroma
 reportlab
 openai-agents
 openai-guardrails
+grandalf
+pygraphviz
