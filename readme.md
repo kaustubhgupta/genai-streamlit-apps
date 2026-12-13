@@ -2,7 +2,7 @@
 
 A Streamlit workspace for exploring PostgreSQL data and working with RAG pipelines, bootcamp materials, and course-review evaluations using natural language.
 
-The application is started from `main.py`. Streamlit discovers the pages in `pages/` and provides a single sidebar for switching between the available tools.
+The application is started from `main.py`, which registers pages from `pages/`, `langchain_way/`, and `langgraph_way/` in a single sidebar.
 
 ## Features
 
@@ -10,7 +10,8 @@ The application is started from `main.py`. Streamlit discovers the pages in `pag
 - **Bootcamp RAG:** ingest PDF and text materials, search fixed or recursively chunked content, rerank results, and answer questions grounded in the bootcamp materials.
 - **Evaluation:** generate golden datasets and evaluate retrieval with contextual recall and precision.
 - **Course reviews:** scrape NamasteSQL course reviews, score them against satisfaction criteria, and browse PostgreSQL-backed evaluation history.
-- **History:** persist chat and evaluation history in PostgreSQL schemas and tables.
+- **BMI & diet planning:** calculate a BMI category immediately, then generate and review a general diet plan in a background LangGraph workflow.
+- **History:** persist chat, evaluation, and BMI input/result history in PostgreSQL schemas and tables.
 
 ## Prerequisites
 
@@ -45,7 +46,7 @@ The application is started from `main.py`. Streamlit discovers the pages in `pag
    password=<your-password>
    ```
 
-   The applications use this configuration for schema discovery, SQL execution, vector metadata, chat history, evaluation history, and automatically created PostgreSQL history schemas/tables.
+   The applications use this configuration for schema discovery, SQL execution, vector metadata, chat history, evaluation history, BMI planner history, and automatically created PostgreSQL history schemas/tables.
 
 4. Create a `.env` file in the project root. A minimal configuration is:
 
@@ -86,13 +87,14 @@ Open the URL printed by Streamlit, then use the sidebar to select an application
 
 ## Navigation
 
-The sidebar is organized into a master landing page and four application sections:
+The sidebar is organized into a master landing page and five application sections:
 
 - **GenAI Bootcamp Apps** — default master page that summarizes all available sections.
 - **Database & Assistants** — Database Querying, Data Chat, Database Assistant, and Bootcamp Assistant.
 - **Ingestion, Evaluation & Reviews** — Ingestion Manager, RAG Evaluator, and Course Reviews Deep Dive.
 - **LangChain** — LangChain Tool Assistant.
 - **Agents** — Agents with Human-in-the-Loop.
+- **LangGraph** — BMI & Diet Planner.
 
 The Agents page uses `conversations.db` to persist each agent session and its
 conversation history. Create or resume sessions from the sidebar. When a tool
@@ -239,6 +241,12 @@ Combine LangChain tool calling with PostgreSQL access and bootcamp-material retr
 
 Enter a topic to generate a five-question multiple-choice quiz. Answer all questions and submit to see your score and the correct answers. A perfect score is highlighted in green; any lower score is shown in red. Use **Clear responses** before or after submission to reset answers and score while keeping the quiz. Download the completed answers, all answer options, and score as a PDF scorecard.
 
+### LangGraph
+
+#### BMI & Diet Planner
+
+Enter height in meters and weight in kilograms to see the BMI category while a LangGraph workflow generates and reviews a general one-day diet plan in the background. Inputs, BMI results, generation status, and completed plans are stored in PostgreSQL history. BMI is a screening measure, and generated plans are general information rather than medical advice.
+
 All applications are available from the main interface and can be switched between using the sidebar.
 
 ## Utility package
@@ -256,11 +264,12 @@ Reusable application logic is grouped by responsibility under `utility/`:
 ## Project Layout
 
 ```text
-main.py                 Streamlit entry point and three-section application navigation
-pages/                  Seven Streamlit application pages
+main.py                 Streamlit entry point and application navigation
+pages/                  Streamlit application pages
 utility/                Chunking, embeddings, retrieval, database, UI, ingestion, and evaluation helpers
 mcp/                    FastMCP HTTP server and example MCP client
 langchain_way/          Standalone LangChain ingestion, retrieval, and tool examples
+langgraph_way/           LangGraph examples and the BMI & Diet Planner
 bootcamp_material/      Source documents used for bootcamp RAG
 golden_dataset/         Generated JSON golden datasets
 chroma/                 Persistent ChromaDB collections for the main application

@@ -58,6 +58,13 @@ def master_page():
         "in the local conversations database and can be resumed from the sidebar."
     )
 
+    st.subheader("LangGraph")
+    st.write(
+        "**BMI & Diet Planner** — Calculate a BMI category immediately while "
+        "a LangGraph workflow generates and reviews a general diet plan in the "
+        "background. BMI inputs and results are saved to PostgreSQL history."
+    )
+
 
 DATABASE_PAGE_NAMES = {
     "data_querying.py": "Database Querying",
@@ -103,13 +110,23 @@ AGENTS_PAGE_ORDER = [
     "agents_with_hitl.py",
 ]
 
+LANGGRAPH_PAGE_NAMES = {
+    "bmi_diet_app.py": "BMI & Diet Planner",
+}
+
+LANGGRAPH_PAGE_ORDER = [
+    "bmi_diet_app.py",
+]
+
 pages_dir = Path(__file__).parent / "pages"
 langchain_dir = Path(__file__).parent / "langchain_way"
+langgraph_dir = Path(__file__).parent / "langgraph_way"
 
 database_pages = []
 ingestion_pages = []
 langchain_pages = []
 agents_pages = []
+langgraph_pages = []
 
 for page_name in DATABASE_PAGE_ORDER:
     page_path = pages_dir / page_name
@@ -167,6 +184,20 @@ for page_name in AGENTS_PAGE_ORDER:
             )
         )
 
+for page_name in LANGGRAPH_PAGE_ORDER:
+    page_path = langgraph_dir / page_name
+
+    if page_path.exists():
+        langgraph_pages.append(
+            st.Page(
+                str(page_path),
+                title=LANGGRAPH_PAGE_NAMES.get(
+                    page_name,
+                    page_path.stem.replace("_", " ").title(),
+                ),
+            )
+        )
+
 navigation = st.navigation(
     {
         "GenAI Bootcamp Apps": [
@@ -181,6 +212,7 @@ navigation = st.navigation(
         "Ingestion, Evaluation & Reviews": ingestion_pages,
         "LangChain": langchain_pages,
         "Agents": agents_pages,
+        "LangGraph": langgraph_pages,
     }
 )
 

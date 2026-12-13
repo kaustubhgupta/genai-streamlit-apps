@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 model = ChatOpenAI(model="gpt-6-luna")
-gemini_model = ChatGoogleGenerativeAI(model="gemini-3.5-flash")
+model_2 = ChatOpenAI(model="gpt-5.2")
 
 
 class ApprovalFlow(BaseModel):
@@ -29,7 +29,7 @@ class BMI(TypedDict):
 
 
 graph = StateGraph(BMI)
-gemini_model_with_strc = gemini_model.with_structured_output(ApprovalFlow)
+model_2_with_strc = model_2.with_structured_output(ApprovalFlow)
 
 
 def bmi_calculate(state: BMI):
@@ -84,7 +84,7 @@ def evaluate_diet_plan(state: BMI):
 
     return 1 if the plan is good else return 0. Also privide feeback.
     """
-    reponse = gemini_model_with_strc.invoke(input=prompt)
+    reponse = model_2_with_strc.invoke(input=prompt)
     return {"is_approved": reponse.is_approved, "feedback": reponse.feedback}
 
 
