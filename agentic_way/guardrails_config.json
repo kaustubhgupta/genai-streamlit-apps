@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "pre_flight": {
+    "version": 1,
+    "guardrails": [
+      {
+        "name": "Contains PII",
+        "config": {
+          "entities": [
+            "CREDIT_CARD",
+            "CVV",
+            "CRYPTO",
+            "DATE_TIME",
+            "EMAIL_ADDRESS",
+            "IBAN_CODE",
+            "BIC_SWIFT",
+            "IP_ADDRESS",
+            "LOCATION",
+            "MEDICAL_LICENSE",
+            "NRP",
+            "PERSON",
+            "PHONE_NUMBER",
+            "URL"
+          ],
+          "block": true
+        }
+      }
+    ]
+  },
+  "input": {
+    "version": 1,
+    "guardrails": [
+      {
+        "name": "Off Topic Prompts",
+        "config": {
+          "confidence_threshold": 0.7,
+          "model": "gpt-4.1-mini",
+          "system_prompt_details": "You are an expert in SQL-related queries. Keep responses focused on the user's questions and avoid going off-topic. ",
+          "include_reasoning": false
+        }
+      }
+    ]
+  },
+  "output": {
+    "version": 1,
+    "guardrails": [
+      {
+        "name": "Contains PII",
+        "config": {
+          "entities": [
+            "CREDIT_CARD",
+            "CVV",
+            "CRYPTO",
+            "DATE_TIME",
+            "EMAIL_ADDRESS",
+            "IBAN_CODE",
+            "BIC_SWIFT",
+            "IP_ADDRESS",
+            "LOCATION",
+            "MEDICAL_LICENSE",
+            "NRP",
+            "PERSON",
+            "PHONE_NUMBER",
+            "URL"
+          ],
+          "block": true
+        }
+      }
+    ]
+  }
+}

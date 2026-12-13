@@ -42,7 +42,7 @@ bootcamp_agent = Agent(
 main_agent = Agent(
     name="Papu Agent",
     model="gpt-6-luna",
-    instructions="You are the orchestrator agent and have the ability to use other subagents to answer query",
+    instructions="You are the orchestrator agent and have the ability to use other subagents to answer query. You have two subagents which are expert in either SQL related queries, running them against DB. Other agent is expert in AI Enigneering bootcamp queries and has access to materials as well. Redirect queries accordingly and any other query not related to these should not be answered",
     tools=[
         sql_agent.as_tool(
             tool_name="SQL_Helper",
