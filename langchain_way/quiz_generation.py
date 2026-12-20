@@ -1,5 +1,4 @@
 from langchain_openai import ChatOpenAI
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableParallel, RunnableSequence
@@ -110,7 +109,6 @@ load_dotenv()
 
 model = ChatOpenAI(model="gpt-6-luna")
 model_quiz_structure = model.with_structured_output(Quiz)
-gemini_model = ChatGoogleGenerativeAI(model="gemini-3.5-flash")
 
 quiz_prompt = PromptTemplate(template="""
 Generate exactly 5 multiple-choice quiz questions about this topic: {user_input}
@@ -132,7 +130,7 @@ str_parser = StrOutputParser()
 parallel_chain = RunnableParallel(
     {
         "model_1": RunnableSequence(quiz_prompt, model, str_parser),
-        "model_2": RunnableSequence(quiz_prompt, gemini_model, str_parser),
+        "model_2": RunnableSequence(quiz_prompt, model, str_parser),
     }
 )
 
