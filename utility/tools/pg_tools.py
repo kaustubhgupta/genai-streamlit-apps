@@ -173,6 +173,35 @@ def load_schema_tables():
     return schema_tables
 
 
+def fullload_schema():
+    """
+    Get the full mapping of schema and tables across full database
+    """
+    schema_tables = {}
+    _, rows = direct_db_access("""
+            select
+                table_schema,
+                table_name,
+                string_agg(column_name,
+                ','
+            order by
+                ordinal_position) columns
+            from
+                information_schema.columns
+            where
+                table_schema not in (
+                    'pg_catalog', 'database_assistant', 'data_quering_assistant', 'data_chat_assistant', 'course_reviews_evaluation', 'bootcamp_assistant', 'bmi_diet_planner', 'admins', 'information_schema', 'rag_evaluator', 'reviews')
+            group by
+                table_schema,
+                table_name
+        """)
+    for schema, table, columns in rows or []:
+        schema_tables.setdefault(schema, []).append(
+            {"table": table, "columns": columns}
+        )
+    return schema_tables
+
+
 PG_TOOLS = [
     {
         "type": "function",
